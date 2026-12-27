@@ -4,15 +4,18 @@ import { ChevronLeft, ChevronRight, Maximize2, Minimize2 } from 'lucide-react'
 
 const asset = (path) => import.meta.env.BASE_URL + path
 const pad = (n) => String(n).padStart(2, '0')
+const MAX_DOTS = 10 // longer sliders show the slide's label instead of dots
 const AUTO_MS = 3500 // time each slide stays up while auto-sliding
 
 // Image slider. It slides on its own, pausing while hovered, focused, off-screen or maximized.
 // Arrows (shown on hover), dots, swipe and arrow keys change the slide;
 // the corner button (or a double-click) maximizes it, and Esc or the same button minimizes it.
-//   images — file paths, or { src, alt } objects
+//   images — file paths, or { src, alt, full, label } objects; `full` is a sharper file that is
+//            only downloaded once the slider is maximized
 //   ratio  — width ÷ height of the frame (1.6 = landscape screenshots, 0.707 = A4 portrait)
+//   bigRatio — ratio of the maximized frame, if different
 //   small  — compact controls for a thumbnail-sized slider
-export default function ProjectSlider({ images: list, title, ratio = 1.6, small = false }) {
+export default function ProjectSlider({ images: list, title, ratio = 1.6, bigRatio = ratio, small = false }) {
   const images = list.map((item, i) =>
     typeof item === 'string' ? { src: item, alt: `${title} — image ${i + 1}` } : item,
   )
@@ -23,6 +26,12 @@ export default function ProjectSlider({ images: list, title, ratio = 1.6, small 
   const rootRef = useRef(null)
   const dragStart = useRef(null)
   const count = images.length
+
+  // Only the current slide and its neighbours get an <img>, so long sliders load as you go.
+  const isNear = (i) => {
+    const d = Math.abs(i - index)
+    return Math.min(d, count - d) <= 1
+  }
 
   const go = useCallback((step) => setIndex((i) => (i + step + count) % count), [count])
 
@@ -75,7 +84,7 @@ export default function ProjectSlider({ images: list, title, ratio = 1.6, small 
   const frame = (big) => (
     <div
       className={`slider ${big ? 'slider--big' : small ? 'slider--small' : ''}`}
-      style={{ '--ar': ratio }}
+      style={{ '--ar': big ? bigRatio : ratio }}
       role="group"
       aria-roledescription="carousel"
       aria-label={`${title} images`}
@@ -91,9 +100,18 @@ export default function ProjectSlider({ images: list, title, ratio = 1.6, small 
       onDoubleClick={() => setOpen(!big)}
     >
       <div className="slider-track" style={{ transform: `translateX(${-index * 100}%)` }}>
-        {images.map(({ src, alt }, i) => (
+        {images.map(({ src, alt, full }, i) => (
           <div className="slide" key={src} aria-hidden={i !== index}>
-            <img src={asset(src)} alt={alt} loading="lazy" draggable={false} />
+            {isNear(i) && (
+              <img
+                src={asset(big && full ? full : src)}
+                // the small version shows behind the sharp one until it has loaded
+                style={big && full ? { background: `url("${asset(src)}") center / contain no-repeat` } : undefined}
+                alt={alt}
+                loading="lazy"
+                draggable={false}
+              />
+            )}
           </div>
         ))}
       </div>
@@ -119,7 +137,9 @@ export default function ProjectSlider({ images: list, title, ratio = 1.6, small 
 
       <div className="slider-foot">
         <span className="slider-count">{pad(index + 1)} / {pad(count)}</span>
-        <div className="slider-dots">
+        {count > MAX_DOTS ? (
+          images[index].label && <span className="slider-count">{images[index].label}</span>
+        ) : <div className="slider-dots">
           {images.map(({ src }, i) => (
             <button
               type="button"
@@ -130,7 +150,7 @@ export default function ProjectSlider({ images: list, title, ratio = 1.6, small 
               aria-current={i === index}
             />
           ))}
-        </div>
+        </div>}
       </div>
     </div>
   )
@@ -149,6 +169,25 @@ export default function ProjectSlider({ images: list, title, ratio = 1.6, small 
           </div>,
           document.body,
         )}
+    </>
+  )
+}
+
+// Several sliders in one spot, with a switch to choose which one shows.
+//   groups — [{ label, images, ratio?, bigRatio? }]
+export function ProjectGallery({ groups, title }) {
+  const [active, setActive] = useState(0)
+  const { label, ...slider } = groups[active]
+  return (
+    <>
+      <div className="gallery-tabs" role="group" aria-label={`${title} screens`}>
+        {groups.map((g, i) => (
+          <button type="button" key={g.label} aria-pressed={i === active} onClick={() => setActive(i)}>
+            {g.label} <span>{g.images.length}</span>
+          </button>
+        ))}
+      </div>
+      <ProjectSlider key={label} {...slider} title={`${title} — ${label}`} />
     </>
   )
 }

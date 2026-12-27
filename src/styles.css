@@ -303,6 +303,30 @@ main, .foot { position: relative; z-index: 2; }
 .link { display: inline-flex; gap: 10px; align-items: center; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding-bottom: 6px; border-bottom: 1px solid var(--gold); transition: gap 0.35s, color 0.35s; }
 .link:hover { gap: 18px; color: var(--gold); }
 
+/* project flow under the slider: a step's description shows while it is hovered, focused or tapped */
+.visual { position: relative; z-index: 1; } /* keeps the descriptions above the text next to it */
+.flow { position: relative; margin-top: 28px; }
+.flow ol { display: flex; flex-wrap: wrap; gap: 10px 8px; margin-top: 14px; }
+.flow li { display: flex; align-items: center; gap: 8px; }
+.flow li:not(:last-child)::after { content: '→'; color: var(--gold); font-size: 13px; }
+.flow button { font-family: var(--sans); font-size: 13px; font-weight: 600; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: help; transition: background 0.3s, color 0.3s; }
+.flow button span { font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--gold); margin-right: 4px; }
+.flow button:hover, .flow button:focus-visible { background: var(--ink); color: var(--bg); }
+.flow li p {
+  position: absolute; left: 0; right: 0; top: calc(100% + 12px); padding: 14px 18px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--solid); color: var(--ink); font-size: 14px; line-height: 1.6;
+  box-shadow: 0 24px 50px -24px rgba(var(--shadow-rgb), 0.45); pointer-events: none;
+  opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+}
+.flow button:hover + p, .flow button:focus + p { opacity: 1; visibility: visible; transform: none; }
+.flow ol:has(button:hover) button:focus:not(:hover) + p { opacity: 0; visibility: hidden; } /* only one at a time */
+
+/* switch between a project's sliders */
+.gallery-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.gallery-tabs button { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; transition: background 0.3s, color 0.3s; }
+.gallery-tabs button span { opacity: 0.6; margin-left: 4px; }
+.gallery-tabs button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+
 /* ——— project image slider */
 .slider {
   position: relative; aspect-ratio: var(--ar, 1.6); overflow: hidden; border-radius: 24px; border: 1px solid var(--line);

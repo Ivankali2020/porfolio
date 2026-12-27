@@ -105,10 +105,111 @@ export const experience = [
   },
 ]
 
+// Screens of a project as [file name, label]. Each has a small WebP in thumb/
+// (shown on the page) and a sharp one in full/ (loaded only when the slider is maximized).
+const screens = (project, name, group, list) =>
+  list.map(([file, label]) => ({
+    src: `projects/${project}/thumb/${group}/${file}.webp`,
+    full: `projects/${project}/full/${group}/${file}.webp`,
+    label,
+    alt: `${name} — ${label}`,
+  }))
+
 export const projects = [
   {
-    // Screenshots for the slider. Put files in public/projects/… and list them here.
-    images: ['projects/ecommerce/1.svg', 'projects/ecommerce/2.svg', 'projects/ecommerce/3.svg'],
+    // `gallery` = several sliders behind a switch; use `images` for a single one.
+    gallery: [
+      {
+        label: 'Admin panel',
+        images: screens('distribution', 'SY Distribution', 'admin', [
+          ['02-dashboard', 'Dashboard'],
+          ['02-dashboard-charts', 'Sales charts'],
+          ['03-orders', 'Orders'],
+          ['04-new-order', 'New order'],
+          ['05-order-items', 'Order items'],
+          ['06-customers', 'Customers'],
+          ['07-products', 'Products'],
+          ['08-product-detail', 'Product detail'],
+          ['09-categories', 'Categories'],
+          ['10-brands', 'Brands'],
+          ['11-units', 'Units'],
+          ['12-batches', 'Batches'],
+          ['13-stock-flow', 'Stock flow'],
+          ['14-suppliers', 'Suppliers'],
+          ['15-stock-received', 'Stock received'],
+          ['16-stock-received-detail', 'Goods received note'],
+          ['17-payments', 'Payments'],
+          ['19-cash-registers', 'Cash registers'],
+          ['20-cash-register-detail', 'Cash register detail'],
+          ['21-cash-ledger', 'Cash ledger'],
+          ['22-digital-payments', 'Digital payments'],
+          ['23-staff', 'Staff'],
+          ['24-staff-details', 'Staff details'],
+          ['01-login', 'Admin sign-in'],
+        ]),
+      },
+      {
+        label: 'Salesman app',
+        bigRatio: 780 / 1688, // phone-shaped frame when maximized
+        images: screens('distribution', 'SY Distribution', 'app', [
+          ['03-home', 'Home'],
+          ['04-sell', 'New sale'],
+          ['05-orders', 'Orders'],
+          ['06-order-detail', 'Order detail'],
+          ['07-products', 'Products'],
+          ['08-product-detail', 'Product detail'],
+          ['09-customers', 'Customers'],
+          ['10-customer-detail', 'Customer detail'],
+          ['11-cash', 'My cash'],
+          ['12-me', 'Profile'],
+          ['01-login', 'Passkey sign-in'],
+          ['02-login-password', 'Password sign-in'],
+        ]),
+      },
+    ],
+    title: 'Food Distribution POS & Batch Management System',
+    stack: ['Laravel 13', 'PHP 8.4', 'Filament 5', 'Livewire 4', 'Inertia 3', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Pest 5'],
+    summary:
+      'A back-office and mobile sales platform for a Myanmar food distributor, SY Distribution. Admins and warehouse staff run stock, sales and finance from a desktop panel, while route salesmen sell, collect payments and track their cash from a bilingual English/Burmese phone app.',
+    points: [
+      'Batch-based inventory with expiry dates and First-Expired-First-Out (FEFO) selling, backed by a stock movement ledger for goods received, sales, returns, adjustments and write-offs.',
+      'Filament admin panel with role-based permissions for admins, warehouse staff and salesmen; each salesman sees only their own orders and cash registers.',
+      'Point of sale with single and bulk packs, live stock checks, split payments, customer credit limits and printable invoices.',
+      'Installable salesman app built with Inertia and React: passkey sign-in, new sales, customer visits, credit collection, returns, expenses and invoice sharing, in English or Burmese.',
+      'Cash registers for each route salesman with opening float, expenses, refunds, closing count, variance and admin verification, plus a separate check of digital payments such as KBZPay and WavePay.',
+      'Sales dashboard with trends, profit, a salesman leaderboard and township breakdowns, plus Excel exports and product import.',
+      'Business rules kept in shared services used by both the panel and the app, with database transactions and row locking, covered by Pest tests.',
+    ],
+    flow: [
+      ['Set up', 'An admin adds staff, products, packs, prices, customers and credit limits, and assigns products to salesmen.'],
+      ['Receive stock', 'Warehouse staff record goods from a supplier; receiving them creates batches with a cost price and expiry date.'],
+      ['Open the day', 'An admin opens a cash register with an opening float for each route salesman.'],
+      ['Sell', 'The salesman picks a customer and products, then takes full payment or sells on credit. Stock comes from the batches that expire first.'],
+      ['Collect and return', 'Later payments reduce what the customer owes, oldest orders first. Returned goods go back to stock or are written off as damaged, and the order total is lowered.'],
+      ['Close the day', 'The cash is counted against the expected amount, any variance is recorded, and an admin verifies the register.'],
+      ['Review', 'Admins check sales, profit, outstanding credit and digital payments, and export reports to Excel.'],
+    ],
+  },
+  {
+    gallery: [
+      {
+        label: 'Seller panel',
+        images: screens('ecommerce', 'E-commerce platform', 'seller', [
+          ['seller-01-dashboard', 'Seller dashboard'],
+          ['seller-02-dashboard-charts', 'Dashboard charts'],
+          ['seller-03-pos-cart', 'POS cart'],
+          ['seller-04-pos-payment', 'POS payment'],
+          ['seller-05-products', 'Product management'],
+        ]),
+      },
+      {
+        label: 'Storefront',
+        images: screens('ecommerce', 'E-commerce platform', 'store', [
+          ['store-01-products', 'Storefront products'],
+          ['store-02-product-detail', 'Storefront product detail'],
+        ]),
+      },
+    ],
     title: 'Multi-Vendor E-Commerce & POS Platform',
     url: 'https://github.com/Ivankali2020/ecommerce_plus',
     stack: ['Laravel 13', 'PHP 8.4', 'Filament 5', 'Livewire 4', 'Tailwind CSS 4', 'Pest'],

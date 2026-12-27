@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import Scene from './Scene.jsx'
 import SkillIcon from './skillIcons.jsx'
-import ProjectSlider from './ProjectSlider.jsx'
+import ProjectSlider, { ProjectGallery } from './ProjectSlider.jsx'
 import { profile, skills, marquee, experience, projects, education } from './data.js'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -413,7 +413,24 @@ export default function App() {
           {projects.map((p, i) => (
             <article className={`project ${i % 2 ? 'project--flip' : ''}`} key={p.title}>
               <div className="visual" data-reveal>
-                <ProjectSlider images={p.images} title={p.title} />
+                {p.gallery
+                  ? <ProjectGallery groups={p.gallery} title={p.title} />
+                  : <ProjectSlider images={p.images} title={p.title} />}
+                {p.flow && (
+                  <div className="flow">
+                    <p className="eyebrow">Project flow</p>
+                    <ol>
+                      {p.flow.map(([step, text], n) => (
+                        <li key={step}>
+                          <button type="button" aria-describedby={`flow-${i}-${n}`}>
+                            <span>{String(n + 1).padStart(2, '0')}</span> {step}
+                          </button>
+                          <p role="tooltip" id={`flow-${i}-${n}`}>{text}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
               </div>
               <div className="project-body">
                 <p className="eyebrow" data-reveal><span>{String(i + 1).padStart(2, '0')}</span> Project</p>
@@ -425,9 +442,11 @@ export default function App() {
                 <ul className="points" data-stagger>
                   {p.points.map((pt) => <li key={pt}>{pt}</li>)}
                 </ul>
-                <a className="link" href={p.url} target="_blank" rel="noreferrer" data-reveal>
-                  View on GitHub <span aria-hidden="true">↗</span>
-                </a>
+                {p.url && (
+                  <a className="link" href={p.url} target="_blank" rel="noreferrer" data-reveal>
+                    View on GitHub <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </div>
             </article>
           ))}
