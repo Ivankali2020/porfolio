@@ -300,11 +300,20 @@ main, .foot { position: relative; z-index: 2; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
 .tags li { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--card); }
 .points { margin-bottom: 28px; }
+.download { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-bottom: 28px; }
+.download-btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 15px; transition: transform 0.3s, background 0.3s; }
+.download-btn:hover { background: var(--gold); transform: translateY(-2px); }
+.download-btn svg { width: 18px; height: 18px; }
+.download-btn small { font-family: var(--mono); font-size: 11px; font-weight: 400; opacity: 0.75; }
+.download-alt { font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+.download-alt:hover { color: var(--gold); }
 .link { display: inline-flex; gap: 10px; align-items: center; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding-bottom: 6px; border-bottom: 1px solid var(--gold); transition: gap 0.35s, color 0.35s; }
 .link:hover { gap: 18px; color: var(--gold); }
 
 /* project flow under the slider: a step's description shows while it is hovered, focused or tapped */
 .visual { position: relative; z-index: 1; } /* keeps the descriptions above the text next to it */
+/* sliders of different heights: pin to the top so the switch stays put when changing between them */
+.visual--top { align-self: start; }
 .flow { position: relative; margin-top: 28px; }
 .flow ol { display: flex; flex-wrap: wrap; gap: 10px 8px; margin-top: 14px; }
 .flow li { display: flex; align-items: center; gap: 8px; }
@@ -343,11 +352,12 @@ main, .foot { position: relative; z-index: 2; }
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   transition: background 0.3s, color 0.3s, transform 0.3s, opacity 0.35s;
 }
-/* arrows and the maximize button stay hidden until the slider is hovered or focused */
-.slider:not(.slider--big) .slider-btn { opacity: 0; }
-.slider:not(.slider--big):hover .slider-btn, .slider:not(.slider--big):focus-within .slider-btn { opacity: 1; }
-@media (hover: none) {
-  .slider:not(.slider--big) .slider-btn { opacity: 1; } /* touch screens have no hover */
+/* controls stay hidden until the slider is hovered or reached with the keyboard;
+   touch screens have no hover, so there they always show */
+@media (hover: hover) {
+  .slider:not(.slider--big) .slider-btn,
+  .slider:not(.slider--big, .slider--small) .slider-foot { opacity: 0; }
+  .slider:not(.slider--big):is(:hover, :focus-visible, :has(:focus-visible)) :is(.slider-btn, .slider-foot) { opacity: 1; }
 }
 .slider-btn svg { width: 18px; height: 18px; }
 .slider-btn:hover { background: var(--ink); color: var(--bg); }
@@ -357,7 +367,7 @@ main, .foot { position: relative; z-index: 2; }
 .slider-btn--next:hover { transform: translateY(-50%) translateX(3px); }
 .slider-btn--size { top: 14px; right: 14px; }
 .slider-btn--size:hover { transform: scale(1.08); }
-.slider-foot { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.slider-foot { transition: opacity 0.35s; position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
 .slider-count { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; padding: 5px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
 .slider-dots { display: flex; gap: 6px; padding: 7px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); pointer-events: auto; }
 .slider-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--dot); cursor: pointer; transition: width 0.4s, background 0.4s; }
@@ -372,6 +382,9 @@ main, .foot { position: relative; z-index: 2; }
 .slider--small .slider-btn--size { top: 8px; right: 8px; }
 .slider--small .slider-foot { left: 8px; right: 8px; bottom: 8px; justify-content: center; }
 .slider--small .slider-count { display: none; }
+
+/* phone-shaped frame, for app screenshots */
+.slider--phone { max-width: 320px; margin-inline: auto; border-radius: 30px; }
 
 /* maximized view */
 .lightbox {

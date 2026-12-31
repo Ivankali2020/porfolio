@@ -6,6 +6,7 @@ import Lenis from 'lenis'
 import Scene from './Scene.jsx'
 import SkillIcon from './skillIcons.jsx'
 import ProjectSlider, { ProjectGallery } from './ProjectSlider.jsx'
+import ReleaseDownload from './ReleaseDownload.jsx'
 import { profile, skills, marquee, experience, projects, education } from './data.js'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -412,7 +413,7 @@ export default function App() {
           <Heading index="04" label="Self projects">Products built <em>end to end.</em></Heading>
           {projects.map((p, i) => (
             <article className={`project ${i % 2 ? 'project--flip' : ''}`} key={p.title}>
-              <div className="visual" data-reveal>
+              <div className={`visual ${new Set(p.gallery?.map((g) => g.ratio)).size > 1 ? 'visual--top' : ''}`} data-reveal>
                 {p.gallery
                   ? <ProjectGallery groups={p.gallery} title={p.title} />
                   : <ProjectSlider images={p.images} title={p.title} />}
@@ -442,6 +443,7 @@ export default function App() {
                 <ul className="points" data-stagger>
                   {p.points.map((pt) => <li key={pt}>{pt}</li>)}
                 </ul>
+                {p.release && <div data-reveal><ReleaseDownload {...p.release} /></div>}
                 {p.url && (
                   <a className="link" href={p.url} target="_blank" rel="noreferrer" data-reveal>
                     View on GitHub <span aria-hidden="true">↗</span>

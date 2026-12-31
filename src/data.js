@@ -115,6 +115,8 @@ const screens = (project, name, group, list) =>
     alt: `${name} — ${label}`,
   }))
 
+const PHONE = 1080 / 2340 // width ÷ height of the POS app's screenshots
+
 export const projects = [
   {
     // `gallery` = several sliders behind a switch; use `images` for a single one.
@@ -150,7 +152,7 @@ export const projects = [
       },
       {
         label: 'Salesman app',
-        bigRatio: 780 / 1688, // phone-shaped frame when maximized
+        ratio: 780 / 1688, // phone-shaped frame
         images: screens('distribution', 'SY Distribution', 'app', [
           ['03-home', 'Home'],
           ['04-sell', 'New sale'],
@@ -225,9 +227,94 @@ export const projects = [
     ],
   },
   {
-    images: ['projects/pos/1.svg', 'projects/pos/2.svg', 'projects/pos/3.svg'],
+    gallery: [
+      {
+        label: 'Selling',
+        ratio: PHONE,
+        images: screens('pos', 'Offline POS app', 'sell', [
+          ['h_home', 'Home dashboard'],
+          ['s_sell', 'New sale'],
+          ['s_unit', 'Choose a unit'],
+          ['s_cart', 'Cart'],
+          ['s_paid', 'Payment'],
+          ['s_disc2', 'Discount and delivery'],
+          ['s_receipt', 'Receipt'],
+          ['o_list', 'Orders'],
+          ['r_form', 'New return'],
+          ['r_list', 'Returns'],
+        ]),
+      },
+      {
+        label: 'Products',
+        ratio: PHONE,
+        images: screens('pos', 'Offline POS app', 'products', [
+          ['list', 'Products'],
+          ['filter', 'Product filter'],
+          ['detail', 'Product detail'],
+          ['b_detail', 'Batches and expiry'],
+          ['b_edit', 'Edit batch'],
+          ['movement', 'Stock movements'],
+          ['price', 'Stock and pricing'],
+          ['sheet', 'Add a unit'],
+          ['variants', 'Variants'],
+          ['variant', 'Add a variant'],
+          ['brand', 'Brands'],
+        ]),
+      },
+      {
+        label: 'Purchases',
+        ratio: PHONE,
+        images: screens('pos', 'Offline POS app', 'purchases', [
+          ['p_list', 'Purchases'],
+          ['p_new', 'New purchase'],
+          ['p_line', 'Purchase item'],
+          ['p_wait', 'Pending purchase'],
+          ['p_done', 'Completed purchase'],
+          ['p_pay', 'Supplier payment'],
+          ['sup_list', 'Suppliers'],
+          ['sup_form', 'Add a supplier'],
+        ]),
+      },
+      {
+        label: 'Finance',
+        ratio: PHONE,
+        images: screens('pos', 'Offline POS app', 'finance', [
+          ['h_over', 'Business overview'],
+          ['c_page', 'Cash drawer'],
+          ['c_move', 'Cash in and out'],
+          ['c_count', 'Closing count'],
+          ['c_closed', 'Closed cash drawer'],
+          ['c_hist', 'Cash drawer history'],
+          ['e_list', 'Expenses'],
+          ['e_form', 'Add an expense'],
+          ['e_chart', 'Expense charts'],
+        ]),
+      },
+      {
+        label: 'Settings',
+        ratio: PHONE,
+        images: screens('pos', 'Offline POS app', 'settings', [
+          ['m_more1', 'Menu'],
+          ['h_bell', 'Stock alerts'],
+          ['s_set1', 'Store settings'],
+          ['s_set3', 'Receipt settings'],
+          ['s_pays', 'Payment methods'],
+          ['s_print', 'Printer setup'],
+          ['s_back', 'Backup and restore'],
+          ['s_imp', 'Data import'],
+          ['s_impsheet', 'CSV import'],
+          ['s_upd', 'App update'],
+        ]),
+      },
+    ],
     title: 'Offline Point-of-Sale App',
     url: 'https://github.com/Ivankali2020/offiline-pos',
+    // Download button for the newest GitHub release; the names must match the release's APK files.
+    release: {
+      repo: 'Ivankali2020/offiline-pos',
+      main: 'app-arm64-v8a-release.apk',
+      older: 'app-armeabi-v7a-release.apk',
+    },
     stack: ['Flutter', 'Dart', 'SQLite', 'GetX'],
     summary:
       'A Flutter POS application for managing sales, inventory, purchases, expenses and returns — built to keep working with no internet connection.',

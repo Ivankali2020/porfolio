@@ -6,3 +6,4 @@ dist
 # original screenshots; the site uses the WebP copies in thumb/ and full/
 public/projects/distribution/**/*.png
 public/projects/ecommerce/**/*.png
+public/projects/pos/**/*.png

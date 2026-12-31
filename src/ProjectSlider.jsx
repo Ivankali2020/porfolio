@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ChevronLeft, ChevronRight, Maximize2, Minimize2 } from 'lucide-react'
 
 const asset = (path) => import.meta.env.BASE_URL + path
@@ -83,7 +84,7 @@ export default function ProjectSlider({ images: list, title, ratio = 1.6, bigRat
 
   const frame = (big) => (
     <div
-      className={`slider ${big ? 'slider--big' : small ? 'slider--small' : ''}`}
+      className={`slider ${big ? 'slider--big' : small ? 'slider--small' : ratio < 0.6 ? 'slider--phone' : ''}`}
       style={{ '--ar': big ? bigRatio : ratio }}
       role="group"
       aria-roledescription="carousel"
@@ -178,6 +179,13 @@ export default function ProjectSlider({ images: list, title, ratio = 1.6, bigRat
 export function ProjectGallery({ groups, title }) {
   const [active, setActive] = useState(0)
   const { label, ...slider } = groups[active]
+  const shown = useRef(active)
+  // groups can differ in height, so scroll animations further down need new positions
+  useEffect(() => {
+    if (shown.current === active) return
+    shown.current = active
+    ScrollTrigger.refresh()
+  }, [active])
   return (
     <>
       <div className="gallery-tabs" role="group" aria-label={`${title} screens`}>
